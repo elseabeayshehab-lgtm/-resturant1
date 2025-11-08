@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Tavola — Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="La Tavola — a modern, cozy restaurant. Browse our menu, book a table, and explore events." />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23c0392b'/%3E%3Cpath d='M40 28v72M64 28v72M88 28v72' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts (system stack for speed/offline) -->
+
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Go to home">
+        <span class="logo" aria-hidden="true">🍝</span>
+        <strong>La Tavola</strong>
+        <span class="tag">Est. 1998</span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#about" title="About">About</a>
+        <a href="#menu" title="Menu">Menu</a>
+        <a href="#specials" title="Specials">Specials</a>
+        <a href="#gallery" title="Gallery">Gallery</a>
+        <a href="#reservations" title="Reservations">Reservations</a>
+        <a href="#contact" title="Contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button id="themeToggle" class="btn secondary" title="Toggle theme" aria-label="Toggle light/dark">🌓</button>
+        <button id="openCart" class="btn" aria-haspopup="dialog" aria-controls="cartDrawer">View Cart</button>
+        <button id="openMenu" class="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero" role="region" aria-label="Hero">
+    <div class="container inner">
+      <span class="tag">Seasonal • Local • Fresh</span>
+      <h1>Modern Italian cuisine with a cozy soul</h1>
+      <p>From handmade pastas to wood-fired specialties, our kitchen celebrates honest ingredients and warm hospitality. Reserve a table, explore our seasonal menu, or order your favorites to-go.</p>
+      <div class="actions">
+        <a class="btn" href="#reservations">Book a Table</a>
+        <a class="btn secondary" href="#menu">Explore Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container grid grid-2 about">
+      <div>
+        <h2>About La Tavola</h2>
+        <p class="sub">Crafted by family, served with heart.</p>
+        <p>Since 1998, La Tavola has been a neighborhood gathering place. We source from nearby farms and artisans, and we change our menu with the seasons. Whether it's a weekday lunch or a celebration dinner, our team will make you feel at home.</p>
+        <div class="grid grid-3" style="margin-top:1rem">
+          <div class="card" style="padding:1rem;">
+            <strong>Chef</strong>
+            <p class="sub">Giulia Romano</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <strong>Location</strong>
+            <p class="sub">Old Town, River Street</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <strong>Hours</strong>
+            <p class="sub">Mon–Sun • 11:30–22:30</p>
+          </div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=2069&auto=format&fit=crop" alt="Chef plating pasta" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="section">
+    <div class="container">
+      <h2>Menu</h2>
+      <p class="sub">Search, filter, and add items to your cart.</p>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search dishes… (e.g., pasta, vegan, spicy)" aria-label="Search menu" />
+        <div class="filter" role="tablist" aria-label="Categories">
+          <button class="chip active" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-cat="starters" role="tab">Starters</button>
+          <button class="chip" data-cat="pasta" role="tab">Pasta</button>
+          <button class="chip" data-cat="mains" role="tab">Mains</button>
+          <button class="chip" data-cat="pizza" role="tab">Pizza</button>
+          <button class="chip" data-cat="desserts" role="tab">Desserts</button>
+          <button class="chip" data-cat="drinks" role="tab">Drinks</button>
+          <button class="chip" data-cat="vegan" role="tab">Vegan</button>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="grid grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Specials / Events -->
+  <section id="specials" class="section">
+    <div class="container">
+      <h2>Seasonal Specials & Events</h2>
+      <p class="sub">Limited-time dishes and happenings at La Tavola.</p>
+      <div class="grid grid-3 specials" id="specialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials">
+    <div class="container">
+      <h2>What guests are saying</h2>
+      <p class="sub">Real reviews and kind words.</p>
+      <div class="carousel" id="testimonials"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2>Gallery</h2>
+      <p class="sub">A peek into our kitchen & dining room.</p>
+      <div class="masonry" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Reservations -->
+  <section id="reservations" class="section">
+    <div class="container">
+      <h2>Reservations</h2>
+      <p class="sub">Book your table in seconds.</p>
+      <form id="reservationForm" class="card" style="padding:1rem;">
+        <div class="row three">
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="field">
+            <label for="time">Time</label>
+            <input type="time" id="time" required />
+          </div>
+          <div class="field">
+            <label for="party">Guests</label>
+            <select id="party" required>
+              <option value="">Select…</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="Mobile number" required pattern="^[0-9+\-()\s]{6,}$" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" rows="3" placeholder="Allergies, celebrations, seating preferences…"></textarea>
+        </div>
+        <div style="display:flex; gap:.6rem; align-items:center; justify-content:space-between; margin-top:.8rem;">
+          <label style="display:flex; align-items:center; gap:.4rem;">
+            <input type="checkbox" id="newsletter" />
+            Join our newsletter for monthly specials
+          </label>
+          <button class="btn" type="submit">Confirm Reservation</button>
+        </div>
+        <p id="resStatus" class="sub hidden" role="status" aria-live="polite" style="margin-top:.6rem"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact / Map -->
+  <section id="contact" class="section">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Contact & Location</h2>
+        <p class="sub">We'd love to hear from you.</p>
+        <div class="card" style="padding:1rem;">
+          <p><strong>Address:</strong> 123 River Street, Old Town</p>
+          <p><strong>Phone:</strong> (123) 456-7890</p>
+          <p><strong>Email:</strong> hello@latavola.example</p>
+          <div style="height: 320px; border-radius: 16px; overflow:hidden; border:1px solid var(--muted); margin-top:.6rem;">
+            <!-- Map placeholder -->
+            <iframe title="Map" width="100%" height="100%" style="border:0; filter: grayscale(20%);"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=31.232%2C30.041%2C31.243%2C30.050&layer=mapnik" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Send us a message</h3>
+        <form id="contactForm" class="card" style="padding:1rem;">
+          <div class="row">
+            <div class="field">
+              <label for="cname">Name</label>
+              <input id="cname" required />
+            </div>
+            <div class="field">
+              <label for="cemail">Email</label>
+              <input id="cemail" type="email" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" rows="4" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send</button>
+          <p id="contactStatus" class="sub hidden" role="status" aria-live="polite" style="margin-top:.6rem"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <div class="brand"><span class="logo">🍝</span><strong>La Tavola</strong></div>
+          <p class="sub">Modern Italian cuisine made from seasonal, local ingredients.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <p class="sub">123 River Street<br/>Old Town, 10001</p>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <p class="sub">Mon–Thu 11:30–22:00<br/>Fri–Sun 11:30–23:00</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <div style="display:flex; gap:.6rem;">
+            <a href="#" class="tag">Instagram</a>
+            <a href="#" class="tag">Facebook</a>
+            <a href="#" class="tag">TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="subfoot">
+        <span>© <span id="year"></span> La Tavola. All rights reserved.</span>
+        <span><a href="#home">Back to top ↑</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="backdrop" data-close></div>
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:1rem; border-bottom:1px solid var(--muted);">
+        <h3 id="cartTitle" style="margin:0">Your Order</h3>
+        <a href="#menu"><button class="btn secondary" data-close>Close</button></a>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="padding:1rem; border-top:1px solid var(--muted); display:grid; gap:.6rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Total</strong>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button class="btn" id="checkoutBtn">Checkout</button>
+        <p id="checkoutStatus" class="sub"></p>
+      </div>
+    </div>
+  </aside>
+
+<script src="main.js"></script>
+</body>
+</html>

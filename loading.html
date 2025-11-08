@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant | Loading</title>
+  <!--Favicon-->
+  <link rel="shortcut icon" href="C:\Users\40151013\Desktop\Ahmed Programmer\Mory\download.png" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #e74c3c, #f39c12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .loader-container {
+      text-align: center;
+      position: relative;
+    }
+
+    /* 2D spinning plate */
+    .plate {
+      width: 100px;
+      height: 100px;
+      border: 6px solid rgba(255, 255, 255, 0.3);
+      border-top: 6px solid #fff;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      animation: spin 1.5s linear infinite;
+    }
+
+    /* 3D rotating fork & spoon */
+    .utensils {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform-style: preserve-3d;
+      transform: translateX(-50%) rotateY(0deg);
+      animation: rotate3D 3s linear infinite;
+    }
+
+    .utensils img {
+      width: 60px;
+      height: 60px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes rotate3D {
+      0% { transform: translateX(-50%) rotateY(0deg); }
+      100% { transform: translateX(-50%) rotateY(360deg); }
+    }
+
+    h1 {
+      font-size: 28px;
+      letter-spacing: 1px;
+      animation: fadeIn 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.6; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1.05); }
+    }
+
+    .shadow {
+      width: 80px;
+      height: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 50%;
+      margin: 10px auto 0;
+      animation: shadowPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(0.8); opacity: 0.4; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .footer-text {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+<!--Favicon-->
+  <div class="loader-container">
+    <!-- 3D utensils animation -->
+    <div class="utensils">
+      <img src="https://cdn-icons-png.flaticon.com/512/562/562678.png" alt="Fork and Spoon">
+    </div>
+
+    <!-- 2D spinning plate -->
+    <div class="plate"></div>
+    <div class="shadow"></div>
+
+    <h1>Cooking Up Something Delicious...</h1>
+
+    <div class="footer-text">🍝 Italien Restaurant | Please Wait...</div>
+  </div>
+
+  <script>
+    // Redirect after 5 seconds to register/login page
+    setTimeout(() => {
+      window.location.href = "login.html"; // Change to your actual register/login page filename
+    }, 5000);
+  </script>
+
+</body>
+</html>
